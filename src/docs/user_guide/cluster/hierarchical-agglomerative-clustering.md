@@ -49,7 +49,7 @@ dendrogram.show()
 ```
 
 <figure>
-  <img src="../../cluster/dendrogram.png" alt="Sample dendrogram">
+  <img src="../cluster/dendrogram.png" alt="Sample dendrogram">
   <figcaption>Sample dendrogram</figcaption>
 </figure>
 
@@ -97,7 +97,7 @@ dendrogram.show()
 ```
 
 <figure>
-  <img src="../../cluster/plotly_dendrogram.png" alt="Sample Plotlydendrogram">
+  <img src="../cluster/plotly_dendrogram.png" alt="Sample Plotlydendrogram">
   <figcaption>Sample Plotly dendrogram</figcaption>
 </figure>
 
@@ -188,7 +188,7 @@ cm.show()
 ```
 
 <figure>
-  <img src="../../cluster/clustermap_example.png" alt="Sample clustermap">
+  <img src="../cluster/clustermap_example.png" alt="Sample clustermap">
   <figcaption>Sample clustermap</figcaption>
 </figure>
 
@@ -231,7 +231,7 @@ cm = PlotlyClustermap(dtm=dtm, title="My Clustermap")
 ```
 
 <figure>
-  <img src="../../cluster/plotly_clustermap_example.png" alt="Sample Plotly clustermap">
+  <img src="../cluster/plotly_clustermap_example.png" alt="Sample Plotlyclustermap">
   <figcaption>Sample Plotly clustermap</figcaption>
 </figure>
 
@@ -316,7 +316,7 @@ bct.show()
 ```
 
 <figure>
-  <img src="../../cluster/bct-shakespeare15-rect.png" alt="Sample Bootstrap Consensus Tree rectangular layout">
+  <img src="../cluster/bct-shakespeare15-rect.png" alt="Sample Bootstrap Consensus Tree rectangular layout">
   <figcaption>Sample Bootstrap Consensus Tree rectangular layout</figcaption>
 </figure>
 
@@ -342,7 +342,7 @@ bct.show()
 ```
 
 <figure>
-  <img src="../../cluster/bct-shakespeare15-fan.png" alt="Sample Bootstrap Consensus Tree fan layout">
+  <img src="../cluster/bct-shakespeare15-fan.png" alt="Sample Bootstrap Consensus Tree fan layout">
   <figcaption>Sample Bootstrap Consensus Tree fan layout</figcaption>
 </figure>
 
@@ -368,7 +368,7 @@ bct.show(layout="rectangular")
 ```
 
 <figure>
-  <img src="../../cluster/bct-shakespeare15-auto-colors.png" alt="Sample Bootstrap Consensus Tree with automatic label colors">
+  <img src="../cluster/bct-shakespeare15-auto-colors.png" alt="Sample Bootstrap Consensus Tree with automatic label colors">
   <figcaption>Sample Bootstrap Consensus Tree with automatic label colors</figcaption>
 </figure>
 
@@ -385,7 +385,7 @@ bct.show(layout="rectangular")
 ```
 
 <figure>
-  <img src="../../cluster/bct-shakespeare15-custom-colors.png" alt="Sample Bootstrap Consensus Tree with custom label colors">
+  <img src="../cluster/bct-shakespeare15-custom-colors.png" alt="Sample Bootstrap Consensus Tree with custom label colors">
   <figcaption>Sample Bootstrap Consensus Tree with custom label colors</figcaption>
 </figure>
 

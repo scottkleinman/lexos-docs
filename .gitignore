@@ -35,10 +35,11 @@ corpus.db
 profile_default/
 ipython_config.py
 
-# mkdocs documentation
+# zensical documentation
 /docs/
 /z_src
 /src/llms
+/site/
 
 # Vscode config files
 .vscode.json
@@ -63,3 +64,6 @@ src/docs/tutorials/language_model/winter_tale_trf/
 docs/tutorials/language_model/winter_tale/
 docs/tutorials/language_model/winter_tale_trf/
 docs/tutorials/language_model/pretrained/
+site/tutorials/language_model/winter_tale/
+site/tutorials/language_model/winter_tale_trf/
+site/tutorials/language_model/pretrained/

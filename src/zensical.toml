@@ -271,7 +271,7 @@ custom_dir = "overrides"
 # - https://zensical.org/docs/setup/logo-and-icons/#favicon
 # - https://developer.mozilla.org/en-US/docs/Glossary/Favicon
 #
-favicon = "http://lexos.wheatoncollege.edu/static/favicon.png"
+favicon = "assets/images/favicon.svg"
 
 # Zensical supports more than 60 different languages. This means that the
 # labels and tooltips that Zensical's templates produce are translated.
@@ -432,19 +432,8 @@ features = [
 # option in the "theme" subsection. The logo must be a relative path to a file
 # in your "docs_dir", e.g., to use `docs/assets/logo.png` you would set:
 # ----------------------------------------------------------------------------
+[project.theme.icon]
 logo = "lexos/dragon"
-
-# ----------------------------------------------------------------------------
-# If you don't have a dedicated project logo, you can use a built-in icon from
-# the icon sets shipped in Zensical. Please note that the setting lives in a
-# different subsection, and that the above take precedence over the icon.
-#
-# Read more:
-# - https://zensical.org/docs/setup/logo-and-icons
-# - https://github.com/zensical/ui/tree/master/dist/.icons
-# ----------------------------------------------------------------------------
-#[project.theme.icon]
-#logo = "lucide/smile"
 
 # ----------------------------------------------------------------------------
 # In the "font" subsection you can configure the fonts used. By default, fonts
@@ -537,6 +526,9 @@ custom_checkbox = true
 provider = "google"
 property = "G-CCV9P9432L"
 
+[project.plugins.git-revision-date-localized]
+custom_format = "%d. %B %Y"
+
 [project.plugins.mkdocstrings.handlers.python]
 inventories = ["https://docs.python.org/3/objects.inv"]
 paths = ["../../lexos/src", "../../source/src"]
@@ -554,7 +546,4 @@ options = {
   show_symbol_type_toc = true,
   signature_crossrefs = true,
   summary = true,
-  extensions = [{
-      griffe_pydantic = {schema = false}
-  }]
 }
