@@ -1,53 +1,40 @@
 # ============================================================================
-#
-# The configuration produced by default is meant to highlight the features
-# that Zensical provides and to serve as a starting point for your own
-# projects.
-#
+# This file lists common Zensical configuration settings, although not all are enabled.
 # ============================================================================
 
 [project]
 
 # The site_name is shown in the page header and the browser window title
-#
-# Read more: https://zensical.org/docs/setup/basics/#site_name
 site_name = "Lexos Documentation"
 
 # The site_description is included in the HTML head and should contain a
 # meaningful description of the site content for use by search engines.
-#
-# Read more: https://zensical.org/docs/setup/basics/#site_description
 site_description = "The user documentation for the Lexos Python library."
 
 # The site_author attribute. This is used in the HTML head element.
-#
-# Read more: https://zensical.org/docs/setup/basics/#site_author
 # site_author = "Scott Kleinman"
 
-# The site_url is the canonical URL for your site. When building online
-# documentation you should set this.
-# Read more: https://zensical.org/docs/setup/basics/#site_url
-#site_url = "https://lexos.github.io/en/latest/"
+# The site_url is the canonical URL for the site.
+site_url = "https://lexos.github.io/en/latest/"
+
+# The link to the project repo.
+repo_url = "https://github.com/scottkleinman/lexos"
 
 # The copyright notice appears in the page footer and can contain an HTML
 # fragment.
-#
-# Read more: https://zensical.org/docs/setup/basics/#copyright
 copyright = """
-Copyright &copy; 2022- [The Lexomics Project](https://wheatoncollege.edu/academics/special-projects-initiatives/lexomics/){target="_blank"}
+Copyright &copy; 2022- <a href="https://wheatoncollege.edu/academics/special-projects-initiatives/lexomics/" target="_blank">The Lexomics Project</a>
 """
 
-# Zensical supports both implicit navigation and explicitly defined navigation.
-# If you decide not to define a navigation here then Zensical will simply
-# derive the navigation structure from the directory structure of your
-# "docs_dir". The definition below demonstrates how a navigation structure
-# can be defined using TOML syntax.
-#
-# Read more: https://zensical.org/docs/setup/navigation/
-# nav = [
-#   { "Get started" = "index.md" },
-#   { "Markdown in 5min" = "markdown.md" },
-# ]
+# Path to the directory where the source code is located
+docs_dir = "src/docs"
+
+# Path to the directory where the site will be built
+site_dir = "docs"
+
+# ----------------------------------------------------------------------------
+# Navigation Tree
+# ----------------------------------------------------------------------------
 nav = [
     { "Home" = "index.md" },
     { "Installation" = "installation.md" },
@@ -81,6 +68,7 @@ nav = [
             { "Clustering" = [
                 { "Overview" = "user_guide/clustering.md" },
                 { "Hierarchical Agglomerative Clustering" = "user_guide/cluster/hierarchical-agglomerative-clustering.md" },
+                { "Hierarchical Agglomerative Clustering with SeeTrees" = "user_guide/cluster/seetrees.md" },
                 { "K-Means Cluster Analysis" = "user_guide/cluster/k-means.md" }
             ]},
             { "Rolling Windows" = "user_guide/rolling_windows.md" },
@@ -103,6 +91,12 @@ nav = [
   { "Tutorials" = "tutorials/index.md" },
   { "API" = [
         { "Overview" = "api/index.md" },
+        { "classification" = [
+            { "Overview" = "api/classification/index.md" },
+            { "classifier" = "api/classification/classifier.md" },
+            { "sklearn_pipeline" = "api/classification/sklearn_pipeline.md" },
+            { "spacy_pipeline" = "api/classification/spacy_pipeline.md" }
+        ]},
         { "cluster" = [
             { "Overview" = "api/cluster/index.md" },
             { "bootstrap_consensus" = "api/cluster/bootstrap_consensus.md" },
@@ -110,6 +104,7 @@ nav = [
             { "dendrogram" = "api/cluster/dendrogram.md" },
             { "kmeans" = "api/cluster/kmeans.md" },
             { "plotly_dendrogram" = "api/cluster/plotly_dendrogram.md" },
+            { "seetrees" = "api/cluster/seetrees.md" },
             { "sync_script.md" = "api/cluster/sync_script.md" }
         ]},
         { "constants" = "api/constants.md" },
@@ -193,6 +188,7 @@ nav = [
         { "topic_modeling" = [
             { "Overview" = "api/topic_modeling/index.md" },
             { "mallet" = "api/topic_modeling/mallet.md" },
+            { "llm_labeler" = "api/topic_modeling/llm_labeler.md" },
             { "dfr_browser2" = "api/topic_modeling/dfr_browser2.md" }
         ]},
         { "topwords" = [
@@ -225,221 +221,138 @@ nav = [
       { "Testing" = "development/tests.md" },
       { "Documentation" = "development/documentation.md" }
   ]},
+  { "Credits" = "credits.md" },
 ]
 
-# With the "extra_css" option you can add your own CSS styling to customize
-# your Zensical project according to your needs. You can add any number of
-# CSS files.
-#
-# The path provided should be relative to the "docs_dir".
-#
-# Read more: https://zensical.org/docs/customization/#additional-css
-#
-extra_css = ["css/extra.css"]
+# ----------------------------------------------------------------------------
+# Custom CSS and JS
+# ----------------------------------------------------------------------------
 
-# With the `extra_javascript` option you can add your own JavaScript to your
-# project to customize the behavior according to your needs.
-#
+# The "extra_css" option points to a custom CSS file.
 # The path provided should be relative to the "docs_dir".
-#
-# Read more: https://zensical.org/docs/customization/#additional-javascript
+extra_css = ["stylesheets/extra.css"]
+
+# The `extra_javascript` option points to a custom JavaScript file.
+# The path provided should be relative to the "docs_dir".
 extra_javascript = ["js/extra.js"]
 
 # ----------------------------------------------------------------------------
-# Section for configuring theme options
+# Theme Options
 # ----------------------------------------------------------------------------
 [project.theme]
 
-# change this to "classic" to use the traditional Material for MkDocs look.
+# The "classic" value duplicates the Material for MkDocs look.
 #variant = "classic"
 
-# Zensical allows you to override specific blocks, partials, or whole
-# templates as well as to define your own templates. To do this, uncomment
-# the custom_dir setting below and set it to a directory in which you
-# keep your template overrides.
-#
-# Read more:
-# - https://zensical.org/docs/customization/#extending-the-theme
-#
-custom_dir = "overrides"
+# Location of blocks, partials, or whole templates that override
+# the theme templates.
+custom_dir = "src/overrides"
 
-# With the "favicon" option you can set your own image to use as the icon
-# browsers will use in the browser title bar or tab bar. The path provided
-# must be relative to the "docs_dir".
-#
-# Read more:
-# - https://zensical.org/docs/setup/logo-and-icons/#favicon
-# - https://developer.mozilla.org/en-US/docs/Glossary/Favicon
-#
+# Set the path to the site "favicon" relative to the "docs_dir".
 favicon = "assets/images/favicon.svg"
 
-# Zensical supports more than 60 different languages. This means that the
-# labels and tooltips that Zensical's templates produce are translated.
-# The "language" option allows you to set the language used. This language
-# is also indicated in the HTML head element to help with accessibility
-# and guide search engines and translation tools.
-#
-# The default language is "en" (English). It is possible to create
-# sites with multiple languages and configure a language selector. See
-# the documentation for details.
-#
-# Read more:
-# - https://zensical.org/docs/setup/language/
-#
+# Set the default site language.
 language = "en"
 
-# Zensical provides a number of feature toggles that change the behavior
-# of the documentation site.
+# Zensical provides a number of feature toggles.
 features = [
-    # Zensical includes an announcement bar. This feature allows users to
-    # dismiss it when they have read the announcement.
-    # https://zensical.org/docs/setup/header/#announcement-bar
+    # Include a dismissable announcement bar.
     "announce.dismiss",
 
-    # If you have a repository configured and turn on this feature, Zensical
-    # will generate an edit button for the page. This works for common
-    # repository hosting services.
-    # https://zensical.org/docs/setup/repository/#content-actions
+    # For a configured repository, show an edit button for the page.
     #"content.action.edit",
 
-    # If you have a repository configured and turn on this feature, Zensical
-    # will generate a button that allows the user to view the Markdown
-    # code for the current page.
-    # https://zensical.org/docs/setup/repository/#content-actions
+    # For a configured repository, show a Markdown view button for the page.
     #"content.action.view",
 
-    # Code annotations allow you to add an icon with a tooltip to your
-    # code blocks to provide explanations at crucial points.
-    # https://zensical.org/docs/authoring/code-blocks/#code-annotations
+    # Add an icon with a tooltip to code blocks with annotations.
     "content.code.annotate",
 
-    # This feature turns on a button in code blocks that allow users to
-    # copy the content to their clipboard without first selecting it.
-    # https://zensical.org/docs/authoring/code-blocks/#code-copy-button
+    # Add a copy button to code blocks.
     "content.code.copy",
 
-    # Code blocks can include a button to allow for the selection of line
-    # ranges by the user.
-    # https://zensical.org/docs/authoring/code-blocks/#code-selection-button
+    # Include a button to allow the selection of line ranges in code blocks.
     "content.code.select",
 
-    # Zensical can render footnotes as inline tooltips, so the user can read
+    # Render footnotes as inline tooltips, so the user can read
     # the footnote without leaving the context of the document.
-    # https://zensical.org/docs/authoring/footnotes/#footnote-tooltips
     "content.footnote.tooltips",
 
-    # If you have many content tabs that have the same titles (e.g., "Python",
+    # If there are many content tabs with the same titles (e.g., "Python",
     # "JavaScript", "Cobol"), this feature causes all of them to switch to
     # at the same time when the user chooses their language in one.
-    # https://zensical.org/docs/authoring/content-tabs/#linked-content-tabs
     "content.tabs.link",
 
-    # With this feature enabled users can add tooltips to links that will be
-    # displayed when the mouse pointer hovers the link.
-    # https://zensical.org/docs/authoring/tooltips/#improved-tooltips
+    # Add hover tooltips to links.
     "content.tooltips",
 
-    # With this feature enabled, Zensical will automatically hide parts
-    # of the header when the user scrolls past a certain point.
-    # https://zensical.org/docs/setup/header/#automatic-hiding
+    # Automatically hide parts of the header when the user scrolls past a certain point.
     # "header.autohide",
 
-    # Turn on this feature to expand all collapsible sections in the
-    # navigation sidebar by default.
-    # https://zensical.org/docs/setup/navigation/#navigation-expansion
+    # Expand all collapsible sections in the navigation sidebar by default.
     # "navigation.expand",
 
-    # This feature turns on navigation elements in the footer that allow the
+    # Turn on navigation elements in the footer that allow the
     # user to navigate to a next or previous page.
-    # https://zensical.org/docs/setup/footer/#navigation
     "navigation.footer",
 
-    # When section index pages are enabled, documents can be directly attached
-    # to sections, which is particularly useful for providing overview pages.
-    # https://zensical.org/docs/setup/navigation/#section-index-pages
+    # Attach documents directly to sections (useful for overview pages).
     "navigation.indexes",
 
-    # When instant navigation is enabled, clicks on all internal links will be
-    # intercepted and dispatched via XHR without fully reloading the page.
-    # https://zensical.org/docs/setup/navigation/#instant-navigation
+    # Intercept clicks on internal links and dispatch via XHR without fully reloading the page.
     "navigation.instant",
 
-    # With instant prefetching, your site will start to fetch a page once the
-    # user hovers over a link. This will reduce the perceived loading time
-    # for the user.
-    # https://zensical.org/docs/setup/navigation/#instant-prefetching
+    # Start to fetch a page once the user hovers over a link (reduces perceived loading time).
     "navigation.instant.prefetch",
 
-    # In order to provide a better user experience on slow connections when
-    # using instant navigation, a progress indicator can be enabled.
-    # https://zensical.org/docs/setup/navigation/#progress-indicator
+    # Show progress indicator when using instant navigation with slow connections.
     #"navigation.instant.progress",
 
-    # When navigation paths are activated, a breadcrumb navigation is rendered
-    # above the title of each page
-    # https://zensical.org/docs/setup/navigation/#navigation-path
+    # Render a breadcrumb navigation above the page title.
     "navigation.path",
 
-    # When pruning is enabled, only the visible navigation items are included
-    # in the rendered HTML, reducing the size of the built site by 33% or more.
-    # https://zensical.org/docs/setup/navigation/#navigation-pruning
+    # Include only visible navigation items in the rendered HTML (reduces the size of the built site).
     #"navigation.prune",
 
-    # When sections are enabled, top-level sections are rendered as groups in
-    # the sidebar for viewports above 1220px, but remain as-is on mobile.
-    # https://zensical.org/docs/setup/navigation/#navigation-sections
+    # Render top-level sections as groups in the sidebar for viewports above 1220px.
     #"navigation.sections",
 
-    # When tabs are enabled, top-level sections are rendered in a menu layer
-    # below the header for viewports above 1220px, but remain as-is on mobile.
-    # https://zensical.org/docs/setup/navigation/#navigation-tabs
+    # When tabs are enabled, render top-level sections in a menu layer
+    # below the header for viewports above 1220px.
     #"navigation.tabs",
 
-    # When sticky tabs are enabled, navigation tabs will lock below the header
-    # and always remain visible when scrolling down.
-    # https://zensical.org/docs/setup/navigation/#sticky-navigation-tabs
+    # Lock navigation tabs below the header and keep them visible when scrolling down.
     #"navigation.tabs.sticky",
 
-    # A back-to-top button can be shown when the user, after scrolling down,
+    # Show back-to-top button when the user, after scrolling down,
     # starts to scroll up again.
-    # https://zensical.org/docs/setup/navigation/#back-to-top-button
     "navigation.top",
 
-    # When anchor tracking is enabled, the URL in the address bar is
-    # automatically updated with the active anchor as highlighted in the table
+    # Automatically update the URL in the address bar with the active anchor as highlighted in the table
     # of contents.
-    # https://zensical.org/docs/setup/navigation/#anchor-tracking
     "navigation.tracking",
 
-    # When search highlighting is enabled and a user clicks on a search result,
-    # Zensical will highlight all occurrences after following the link.
-    # https://zensical.org/docs/setup/search/#search-highlighting
+    # Highlight all occurrences after following the link when search highlighting is enabled and a user clicks on a search result.
     "search.highlight",
 
-    # When anchor following for the table of contents is enabled, the sidebar
-    # is automatically scrolled so that the active anchor is always visible.
-    # https://zensical.org/docs/setup/navigation/#anchor-following
+    # Automatically scroll the sidebar so that the active anchor is always visible.
     # "toc.follow",
 
-    # When navigation integration for the table of contents is enabled, it is
-    # always rendered as part of the navigation sidebar on the left.
-    # https://zensical.org/docs/setup/navigation/#navigation-integration
+    # Render the table of contents as part of the navigation sidebar on the left.
     #"toc.integrate",
 ]
 
 # ----------------------------------------------------------------------------
-# You can configure your own logo to be shown in the header using the "logo"
-# option in the "theme" subsection. The logo must be a relative path to a file
-# in your "docs_dir", e.g., to use `docs/assets/logo.png` you would set:
+# Header Logo Configuration
+# The logo must be a relative path to a file in your "docs_dir"
 # ----------------------------------------------------------------------------
 [project.theme.icon]
 logo = "lexos/dragon"
+repo = "fontawesome/brands/github"
 
 # ----------------------------------------------------------------------------
-# In the "font" subsection you can configure the fonts used. By default, fonts
-# are loaded from Google Fonts, giving you a wide range of choices from a set
-# of suitably licensed fonts. There are options for a normal text font and for
-# a monospaced font used in code blocks.
+# Font Configuration
+# By default, fonts are loaded from Google Fonts.
 # ----------------------------------------------------------------------------
 #[project.theme.font]
 #text = "Inter"
@@ -448,13 +361,7 @@ text = "Roboto"
 code = "Roboto Mono"
 
 # ----------------------------------------------------------------------------
-# In the "palette" subsection you can configure options for the color scheme.
-# You can configure different color schemes, e.g., to turn on dark mode,
-# that the user can switch between. Each color scheme can be further
-# customized.
-#
-# Read more:
-# - https://zensical.org/docs/setup/colors/
+# Colour Scheme (Palette) Configuration
 # ----------------------------------------------------------------------------
 [[project.theme.palette]]
 scheme = "default"
@@ -471,19 +378,21 @@ primary = "black"
 accent = "lime"
 
 # ----------------------------------------------------------------------------
-# The "extra" section contains miscellaneous settings.
+# Miscellaneous (Extra) Settings
 # ----------------------------------------------------------------------------
 #[[project.extra.social]]
 icon = "fontawesome/brands/github"
 link = "https://github.com/scottkleinman/lexos"
 
+[project.extra.analytics]
+provider = "google"
+property = "G-CCV9P9432L"
+
+[project.extra.version]
+provider = "mike"
+
 # ----------------------------------------------------------------------------
-# In this section you can configure the Markdown extensions that are used when
-# rendering your documentation. We enable the most useful extensions by default,
-# but you can customize this list to your needs.
-#
-# Read more:
-# - https://zensical.org/docs/setup/extensions/
+# Markdown Extensions
 # ----------------------------------------------------------------------------
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
@@ -491,47 +400,57 @@ link = "https://github.com/scottkleinman/lexos"
 [project.markdown_extensions.def_list]
 [project.markdown_extensions.footnotes]
 [project.markdown_extensions.md_in_html]
+
 [project.markdown_extensions.toc]
 permalink = true
+
 [project.markdown_extensions.pymdownx.arithmatex]
 generic = true
+
 [project.markdown_extensions.pymdownx.betterem]
 [project.markdown_extensions.pymdownx.caret]
 [project.markdown_extensions.pymdownx.details]
+
 [project.markdown_extensions.pymdownx.emoji]
 emoji_generator = "zensical.extensions.emoji.to_svg"
 emoji_index = "zensical.extensions.emoji.twemoji"
+
 [project.markdown_extensions.pymdownx.highlight]
 anchor_linenums = true
 line_spans = "__span"
 pygments_lang_class = true
+
 [project.markdown_extensions.pymdownx.inlinehilite]
 [project.markdown_extensions.pymdownx.keys]
 [project.markdown_extensions.pymdownx.magiclink]
 [project.markdown_extensions.pymdownx.mark]
 [project.markdown_extensions.pymdownx.smartsymbols]
+
 [project.markdown_extensions.pymdownx.superfences]
 custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }
 ]
+
 [project.markdown_extensions.pymdownx.tabbed]
 alternate_style = true
 combine_header_slug = true
+
 [project.markdown_extensions.pymdownx.tasklist]
 custom_checkbox = true
+
 [project.markdown_extensions.pymdownx.tilde]
 [project.markdown_extensions.zensical.extensions.glightbox]
 
-[project.extra.analytics]
-provider = "google"
-property = "G-CCV9P9432L"
+# ----------------------------------------------------------------------------
+# Plugins
+# ----------------------------------------------------------------------------
 
 [project.plugins.git-revision-date-localized]
 custom_format = "%d. %B %Y"
 
 [project.plugins.mkdocstrings.handlers.python]
 inventories = ["https://docs.python.org/3/objects.inv"]
-paths = ["../../lexos/src", "../../source/src"]
+paths = ["../lexos/src", "../source/src"]
 options = {
   docstring_style = "google",
   inherited_members = true,

@@ -219,10 +219,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -f "${GITHUB_WORKSPACE}/docs-src/src/zensical.yml" ]]; then
-            echo "docs_config_path=src/zensical.yml" >> "$GITHUB_OUTPUT"
-          elif [[ -f "${GITHUB_WORKSPACE}/docs-src/src/mkdocs.yml" ]]; then
-            echo "docs_config_path=src/mkdocs.yml" >> "$GITHUB_OUTPUT"
+          if [[ -f "${GITHUB_WORKSPACE}/docs-src/zensical.toml" ]]; then
+            echo "docs_config_path=zensical.toml" >> "$GITHUB_OUTPUT"
+          elif [[ -f "${GITHUB_WORKSPACE}/docs-src/src/zensical.toml" ]]; then
+            echo "docs_config_path=src/zensical.toml" >> "$GITHUB_OUTPUT"
           else
             echo "Missing docs config in selected docs ref"
             exit 1
@@ -252,7 +252,7 @@ jobs:
             exit 1
           fi
 
-      - name: Configure git identity for mike
+      - name: Configure git identity for docs deploy
         working-directory: docs-src
         shell: bash
         run: |
@@ -291,6 +291,27 @@ jobs:
           print(f"lexos import ok: {lexos.__file__}")
           PY
 
+      - name: Smoke-test docs version manager (non-push)
+        if: ${{ steps.ctx.outputs.push_to_pages == 'true' }}
+        working-directory: docs-src
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-sync python src/scripts/docs_version_manager.py \
+            --repo-root . \
+            --remote pages \
+            --branch gh-pages \
+            list >/dev/null
+          if uv run --no-sync python src/scripts/docs_version_manager.py \
+            --repo-root . \
+            --remote pages \
+            --branch gh-pages \
+            has-default; then
+            echo "Default redirect exists."
+          else
+            echo "Default redirect is not set yet (acceptable before first publish)."
+          fi
+
       - name: Deploy dev or release version
         if: ${{ steps.ctx.outputs.operation == 'push-sync' || steps.ctx.outputs.operation == 'dry-run' }}
         working-directory: docs-src
@@ -304,15 +325,22 @@ jobs:
           alias="${{ steps.ctx.outputs.alias_to_update }}"
           cfg="${{ steps.docsctx.outputs.docs_config_path }}"
           push_flag="${{ steps.ctx.outputs.push_to_pages }}"
-          deploy_args=(--config-file "${cfg}" --remote pages)
+          deploy_args=(
+            src/scripts/docs_version_manager.py
+            --repo-root .
+            --remote pages
+            --branch gh-pages
+            deploy
+            --config-file "${cfg}"
+            --version "${version}"
+          )
           if [[ "${push_flag}" == "true" ]]; then
             deploy_args+=(--push)
           fi
           if [[ -n "${alias}" && "${alias}" != "${version}" ]]; then
-            uv run --no-sync --with mike mike deploy "${deploy_args[@]}" --update-aliases "${version}" "${alias}"
-          else
-            uv run --no-sync --with mike mike deploy "${deploy_args[@]}" "${version}"
+            deploy_args+=(--alias "${alias}")
           fi
+          uv run --no-sync python "${deploy_args[@]}"
 
       - name: Deploy manual backfill
         if: ${{ steps.ctx.outputs.operation == 'backfill' }}
@@ -323,7 +351,14 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/source/src
         run: |
           set -euo pipefail
-          uv run --no-sync --with mike mike deploy --config-file "${{ steps.docsctx.outputs.docs_config_path }}" --remote pages --push "${{ steps.ctx.outputs.version_label }}"
+          uv run --no-sync python src/scripts/docs_version_manager.py \
+            --repo-root . \
+            --remote pages \
+            --branch gh-pages \
+            deploy \
+            --config-file "${{ steps.docsctx.outputs.docs_config_path }}" \
+            --version "${{ steps.ctx.outputs.version_label }}" \
+            --push
 
       - name: Ensure default version exists
         if: ${{ steps.ctx.outputs.push_to_pages == 'true' && (steps.ctx.outputs.operation == 'push-sync' || steps.ctx.outputs.operation == 'backfill') }}
@@ -331,15 +366,24 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cfg="${{ steps.docsctx.outputs.docs_config_path }}"
-          if uv run --no-sync --with mike mike list --config-file "${cfg}" | awk 'NR>1 {if ($1 == "*") found=1} END {exit !found}'; then
+          if uv run --no-sync python src/scripts/docs_version_manager.py \
+            --repo-root . \
+            --remote pages \
+            --branch gh-pages \
+            has-default; then
             exit 0
           fi
           target="${{ steps.ctx.outputs.alias_to_update }}"
           if [[ -z "${target}" ]]; then
             target="${{ steps.ctx.outputs.version_label }}"
           fi
-          uv run --no-sync --with mike mike set-default --config-file "${cfg}" --remote pages --push "${target}"
+          uv run --no-sync python src/scripts/docs_version_manager.py \
+            --repo-root . \
+            --remote pages \
+            --branch gh-pages \
+            set-default \
+            --target "${target}" \
+            --push
 
       # Commented out because at the moment latest points to v0.1.0b3, which we do not want to update.
       # - name: Update latest alias
@@ -356,9 +400,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          uv run --no-sync --with mike mike alias --config-file "${{ steps.docsctx.outputs.docs_config_path }}" --remote pages --push "${{ inputs.target_version }}" "${{ inputs.alias_name }}"
+          uv run --no-sync python src/scripts/docs_version_manager.py \
+            --repo-root . \
+            --remote pages \
+            --branch gh-pages \
+            alias \
+            --version "${{ inputs.target_version }}" \
+            --alias "${{ inputs.alias_name }}" \
+            --push
           if [[ "${{ inputs.alias_name }}" == "stable" ]]; then
-            uv run --no-sync --with mike mike set-default --config-file "${{ steps.docsctx.outputs.docs_config_path }}" --remote pages --push stable
+            uv run --no-sync python src/scripts/docs_version_manager.py \
+              --repo-root . \
+              --remote pages \
+              --branch gh-pages \
+              set-default \
+              --target stable \
+              --push
           fi
 
       - name: Apply rollback
@@ -367,8 +424,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          uv run --no-sync --with mike mike alias --config-file "${{ steps.docsctx.outputs.docs_config_path }}" --remote pages --push "${{ inputs.target_version }}" stable
-          uv run --no-sync --with mike mike set-default --config-file "${{ steps.docsctx.outputs.docs_config_path }}" --remote pages --push stable
+          uv run --no-sync python src/scripts/docs_version_manager.py \
+            --repo-root . \
+            --remote pages \
+            --branch gh-pages \
+            alias \
+            --version "${{ inputs.target_version }}" \
+            --alias stable \
+            --push
+          uv run --no-sync python src/scripts/docs_version_manager.py \
+            --repo-root . \
+            --remote pages \
+            --branch gh-pages \
+            set-default \
+            --target stable \
+            --push
 
       - name: Publish run summary
         shell: bash
