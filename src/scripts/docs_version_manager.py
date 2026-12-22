@@ -10,7 +10,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -27,10 +26,10 @@ def run(cmd: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedPr
 
 def path_from_config(repo_root: Path, config_file: str, key: str, default: str) -> Path:
     config_path = (repo_root / config_file).resolve()
-    with config_path.open("rb") as f:
-        config = tomllib.load(f)
-    project = config.get("project", {})
-    rel_path = project.get(key, default)
+    from zensical.config import parse_config
+
+    config = parse_config(str(config_path))
+    rel_path = config.get(key, default)
     if not isinstance(rel_path, str) or not rel_path:
         raise ValueError(f"{key} must be a non-empty string in {config_file}")
     path = (config_path.parent / rel_path).resolve()
