@@ -14,13 +14,18 @@ from pathlib import Path
 from typing import Any
 
 
-def run(cmd: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedProcess[str]:
+def run(
+    cmd: list[str],
+    cwd: Path,
+    check: bool = True,
+    capture_output: bool = False,
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         cmd,
         cwd=str(cwd),
         check=check,
         text=True,
-        capture_output=True,
+        capture_output=capture_output,
     )
 
 
@@ -143,7 +148,14 @@ def prepare_pages_worktree(repo_root: Path, remote: str, branch: str) -> tuple[P
     local_ref = f"refs/heads/{branch}"
     remote_ref = f"refs/remotes/{remote}/{branch}"
 
-    has_local = run(["git", "show-ref", "--verify", "--quiet", local_ref], cwd=repo_root, check=False).returncode == 0
+    has_local = (
+        run(
+            ["git", "show-ref", "--verify", "--quiet", local_ref],
+            cwd=repo_root,
+            check=False,
+        ).returncode
+        == 0
+    )
     has_remote = run(
         ["git", "show-ref", "--verify", "--quiet", remote_ref],
         cwd=repo_root,
@@ -182,7 +194,9 @@ def git_commit_if_changed(
     branch: str,
 ) -> bool:
     run(["git", "add", "-A"], cwd=pages_root)
-    status = run(["git", "status", "--porcelain"], cwd=pages_root).stdout.strip()
+    status = run(
+        ["git", "status", "--porcelain"], cwd=pages_root, capture_output=True
+    ).stdout.strip()
     if not status:
         return False
     run(["git", "commit", "-m", message], cwd=pages_root)
