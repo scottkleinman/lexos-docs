@@ -40,6 +40,7 @@ ipython_config.py
 /z_src
 /src/llms
 /site/
+/src/site/
 
 # Vscode config files
 .vscode.json
