@@ -19,7 +19,7 @@ wc.show()
 ```
 
 <figure>
-  <img src="basic_wordcloud.png" alt="Basic word cloud">
+  <img src="visualization/basic_wordcloud.png" alt="Basic word cloud">
   <figcaption>Basic word cloud</figcaption>
 </figure>
 
@@ -49,7 +49,7 @@ wc.show()
 ```
 
 <figure>
-  <img src="tokenized_wordcloud.png" alt="Word cloud from a pre-tokenized doc">
+  <img src="visualization/tokenized_wordcloud.png" alt="Word cloud from a pre-tokenized doc">
   <figcaption>Word cloud from a pre-tokenized doc</figcaption>
 </figure>
 
@@ -75,7 +75,7 @@ wc.show()
 ```
 
 <figure>
-  <img src="wordcloud_additional_parameters.png" alt="Word cloud with additional parameters">
+  <img src="visualization/wordcloud_additional_parameters.png" alt="Word cloud with additional parameters">
   <figcaption>Word cloud with additional parameters</figcaption>
 </figure>
 
@@ -94,7 +94,7 @@ wc.show()
 ```
 
 <figure>
-  <img src="wordcloud_light_blue.png" alt="Word cloud with light blue background">
+  <img src="visualization/wordcloud_light_blue.png" alt="Word cloud with light blue background">
   <figcaption>Word cloud with light blue background</figcaption>
 </figure>
 
@@ -146,7 +146,7 @@ bc.show()
 ```
 
 <figure>
-  <img src="basic_bubblechart.png" alt="Basic bubble chart">
+  <img src="visualization/basic_bubblechart.png" alt="Basic bubble chart">
   <figcaption>Basic bubble chart</figcaption>
 </figure>
 
@@ -157,7 +157,7 @@ bc = BubbleChart(data=text, figsize=6.5, title="My Bubble Chart")
 ```
 
 <figure>
-  <img src="bubblechart_parameters.png" alt="Bubble chart with parameters">
+  <img src="visualization/bubblechart_parameters.png" alt="Bubble chart with parameters">
   <figcaption>Basic bubble chart with parameters</figcaption>
 </figure>
 
@@ -230,7 +230,7 @@ mc.show()
 ```
 
 <figure>
-  <img src="multiclouds.png" alt="Sample three-column multicloud chart with round=150">
+  <img src="visualization/multiclouds.png" alt="Sample three-column multicloud chart with round=150">
   <figcaption>Sample three-column multicloud chart with <code>round=150</code></figcaption>
 </figure>
 

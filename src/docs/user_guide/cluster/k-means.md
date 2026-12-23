@@ -54,7 +54,7 @@ kmeans.elbow_plot(k_range=range(1, 10))
 ```
 
 <figure>
-  <img src="../../cluster/elbow.png" alt="Sample elbow plot">
+  <img src="../cluster/elbow.png" alt="Sample elbow plot">
   <figcaption>Sample elbow plot</figcaption>
 </figure>
 
@@ -88,7 +88,7 @@ kmeans.scatter(dim=2, title="KMeans Clustering 2D Plot", show=True)
 ```
 
 <figure>
-  <img src="../../cluster/2D_scatter.png" alt="Sample KMeans Clustering 2D Plot">
+  <img src="../cluster/2D_scatter.png" alt="Sample KMeans Clustering 2D Plot">
   <figcaption>Sample KMeans Clustering 2D Plot</figcaption>
 </figure>
 
@@ -101,7 +101,7 @@ kmeans.scatter(dim=3, title="KMeans Clustering 3D Plot", show=True)
 ```
 
 <figure>
-  <img src="../../cluster/3D_scatter.png" alt="Sample KMeans Clustering 3D Plot">
+  <img src="../cluster/3D_scatter.png" alt="Sample KMeans Clustering 3D Plot">
   <figcaption>Sample KMeans Clustering 3D Plot</figcaption>
 </figure>
 
@@ -112,7 +112,7 @@ kmeans.voronoi(title="KMeans Clustering Voronoi Diagram" show=True)
 ```
 
 <figure>
-  <img src="../../cluster/voronoi.png" alt="Sample KMeans Clustering Voronoi diagram">
+  <img src="../cluster/voronoi.png" alt="Sample KMeans Clustering Voronoi diagram">
   <figcaption>Sample KMeans Clustering Voronoi diagram</figcaption>
 </figure>
 

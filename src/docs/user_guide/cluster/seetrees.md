@@ -85,7 +85,7 @@ st.show()
 ```
 
 <figure>
-  <img src="../../cluster/zscore_plot.png" alt="Sample Z-score Plot">
+  <img src="../cluster/zscore_plot.png" alt="Sample Z-score Plot">
   <figcaption>Sample Z-score Plot</figcaption>
 </figure>
 
@@ -132,7 +132,7 @@ st.get_overlay_plot(
 ```
 
 <figure>
-  <img src="../../cluster/overlay_plot.png" alt="Sample Overlay Plot">
+  <img src="../cluster/overlay_plot.png" alt="Sample Overlay Plot">
   <figcaption>Sample Overlay Plot</figcaption>
 </figure>
 
@@ -147,7 +147,7 @@ st.get_difference_plot(
 ```
 
 <figure>
-  <img src="../../cluster/difference_plot.png" alt="Sample Difference Plot">
+  <img src="../cluster/difference_plot.png" alt="Sample Difference Plot">
   <figcaption>Sample Difference Plot</figcaption>
 </figure>
 
@@ -182,7 +182,7 @@ st.get_pca_plot().show()
 ```
 
 <figure>
-  <img src="../../cluster/pca_plot.png" alt="Sample PCA Plot">
+  <img src="../cluster/pca_plot.png" alt="Sample PCA Plot">
   <figcaption>Sample PCA Plot</figcaption>
 </figure>
 
@@ -197,7 +197,7 @@ st.get_mds_plot(group=True, author=None, pattern=r"^.*?(?=[_\s-]|\d)").show()
 ```
 
 <figure>
-  <img src="../../cluster/mds_plot.png" alt="Sample MDS Plot">
+  <img src="../cluster/mds_plot.png" alt="Sample MDS Plot">
   <figcaption>Sample MDS Plot</figcaption>
   <figcaption>Sample Bootstrap Consensus Tree with custom label colors</figcaption>
 </figure>
@@ -233,7 +233,7 @@ st.show()
 ```
 
 <figure>
-  <img src="../../cluster/density_plot.png" alt="Sample Density Plot">
+  <img src="../cluster/density_plot.png" alt="Sample Density Plot">
   <figcaption>Sample Density Plot</figcaption>
 </figure>
 
@@ -259,7 +259,7 @@ st.get_tree(k=3).show()
 ```
 
 <figure>
-  <img src="../../cluster/tree_plot.png" alt="Sample Tree Plot">
+  <img src="../cluster/tree_plot.png" alt="Sample Tree Plot">
   <figcaption>Sample Tree Plot</figcaption>
 </figure>
 
