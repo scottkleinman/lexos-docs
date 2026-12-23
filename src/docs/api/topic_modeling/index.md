@@ -9,7 +9,7 @@ See [Mallet](mallet.md) for API details.
 
 ## LLM Topic Labeling
 
-See [LLM Topic Labeling](llm_labeler.md) for API details.
+See the **LLM Topic Labeling** page in this section for API details.
 
 ## DFR Browser 2
 
