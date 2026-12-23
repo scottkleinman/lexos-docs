@@ -1,4 +1,3 @@
-
 # Topic Modeling
 
 The `topic_modeling` module implements Lexos topic modeling functionality. Currently, it provides a wrapper for the MALLET topic modeling tool and the DFR Browser 2 tool for visualizing MALLET topic models.
@@ -9,7 +8,7 @@ See [Mallet](mallet.md) for API details.
 
 ## LLM Topic Labeling
 
-See the **LLM Topic Labeling** page in this section for API details.
+See [LLM Topic Labeling](llm_labeler.md) for API details.
 
 ## DFR Browser 2
 

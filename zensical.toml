@@ -448,11 +448,6 @@ custom_checkbox = true
 [project.plugins.git-revision-date-localized]
 custom_format = "%d. %B %Y"
 
-[project.plugins.mkdocstrings]
-# Temporary compatibility mode for deployment-shape testing:
-# disable symbol collection until docs and lexos source refs are aligned.
-enabled = false
-
 [project.plugins.mkdocstrings.handlers.python]
 inventories = ["https://docs.python.org/3/objects.inv"]
 paths = ["../lexos/src", "../source/src"]
