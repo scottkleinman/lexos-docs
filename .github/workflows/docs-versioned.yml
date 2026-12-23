@@ -121,6 +121,9 @@ jobs:
             operation="${{ inputs.operation }}"
             source_ref="${{ inputs.source_ref }}"
             docs_ref="${DOCS_SOURCE_BRANCH}"
+            if [[ -n "${{ inputs.docs_ref }}" ]]; then
+              docs_ref="${{ inputs.docs_ref }}"
+            fi
 
             if [[ "${operation}" == "backfill" ]]; then
               if [[ -n "${{ inputs.docs_ref }}" ]]; then
@@ -137,9 +140,7 @@ jobs:
               fi
             elif [[ "${operation}" == "dry-run" ]]; then
               push_to_pages="false"
-              if [[ -n "${{ inputs.docs_ref }}" ]]; then
-                docs_ref="${{ inputs.docs_ref }}"
-              else
+              if [[ -z "${{ inputs.docs_ref }}" ]]; then
                 docs_ref="${DOCS_SOURCE_BRANCH}"
               fi
               if [[ -n "${{ inputs.version_label }}" ]]; then
