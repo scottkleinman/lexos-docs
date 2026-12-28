@@ -58,6 +58,10 @@ nav = [
             { "Using Milestones" = "user_guide/using_milestones.md" }
         ]},
         { "The Document-Term Matrix" = "user_guide/the_document_term_matrix.md" },
+        { "Embeddings" = [
+            { "Understanding Embeddings" = "user_guide/embeddings/understanding_embeddings.md" },
+            { "The Embeddings Module" = "user_guide/embeddings/embeddings.md" }
+        ]},
         { "Visualization" = "user_guide/visualization.md" },
         { "Managing a Corpus" = [
             { "The Corpus module" = "user_guide/corpus/index.md" },
