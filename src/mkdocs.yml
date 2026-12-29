@@ -92,6 +92,20 @@ nav:
       - dtm:
           - Overview: api/dtm/index.md
           - dtm: api/dtm/dtm.md
+      - embeddings:
+          - Overview: api/embeddings/index.md
+          - base: api/embeddings/base.md
+          - spacy: api/embeddings/spacy.md
+          - transformers: api/embeddings/transformers.md
+          - sentence_transformers: api/embeddings/sentence_transformers.md
+          - fastembed: api/embeddings/fastembed.md
+          - ollama: api/embeddings/ollama.md
+          - training:
+              - Overview: api/embeddings/training/index.md
+              - base: api/embeddings/training/base.md
+              - evaluation: api/embeddings/training/evaluation.md
+              - transformers: api/embeddings/training/transformers.md
+              - sentence_transformers: api/embeddings/training/sentence_transformers.md
       - exceptions: api/exceptions.md
       - filter:
           - Overview: api/filter/index.md

@@ -30,6 +30,10 @@ of the Lexos API modules:
             <td>Creates a document-term matrix.</td>
         </tr>
         <tr class="row-even">
+            <td><a class="" href="embeddings/" title="api_lexos.embeddings"><code>embeddings</code></a></td>
+            <td>Generates embeddings from multiple backends through a unified API.</td>
+        </tr>
+        <tr class="row-odd">
             <td><a class="" href="exceptions/" title="api_lexos.exceptions"><code>exceptions</code></a></td>
             <td>An exception handling class for raising custom error messages.</td>
         </tr>

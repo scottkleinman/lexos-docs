@@ -110,6 +110,34 @@ The `transformers` backend allows you to set pooling behaviour directly with `po
 
 ---
 
+## Saving and Loading Embeddings
+
+`BaseEmbedder` includes backend-agnostic persistence helpers:
+
+- `save(vectors, path, labels=None, metadata=None, compression="zstd")`
+- `load(path)` -> `(vectors, labels, metadata)`
+
+Embeddings are saved as a parquet file plus a JSON sidecar manifest (`*.meta.json`)
+with backend/config metadata and shape information.
+
+```python
+embedder = get_embedder("fastembed", model_name="BAAI/bge-small-en-v1.5")
+vectors = embedder.embed(texts)
+
+embedder.save(
+    vectors=vectors,
+    path="cache/my_embeddings.parquet",
+    labels=labels,
+    metadata={"project": "my_experiment"},
+)
+
+loaded_vectors, loaded_labels, loaded_meta = embedder.load(
+    "cache/my_embeddings.parquet"
+)
+```
+
+---
+
 ## Backend Requirements and Use Cases
 
 ### SpaCy

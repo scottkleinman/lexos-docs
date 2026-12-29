@@ -60,7 +60,8 @@ nav = [
         { "The Document-Term Matrix" = "user_guide/the_document_term_matrix.md" },
         { "Embeddings" = [
             { "Understanding Embeddings" = "user_guide/embeddings/understanding_embeddings.md" },
-            { "The Embeddings Module" = "user_guide/embeddings/embeddings.md" }
+            { "The Embeddings Module" = "user_guide/embeddings/embeddings.md" },
+            { "Training Embeddings" = "user_guide/embeddings/training.md" }
         ]},
         { "Visualization" = "user_guide/visualization.md" },
         { "Managing a Corpus" = [
@@ -131,6 +132,22 @@ nav = [
         { "dtm" = [
             { "Overview" = "api/dtm/index.md" },
             { "dtm" = "api/dtm/dtm.md" }
+        ]},
+        { "embeddings" = [
+            { "Overview" = "api/embeddings/index.md" },
+            { "base" = "api/embeddings/base.md" },
+            { "spacy" = "api/embeddings/spacy.md" },
+            { "transformers" = "api/embeddings/transformers.md" },
+            { "sentence_transformers" = "api/embeddings/sentence_transformers.md" },
+            { "fastembed" = "api/embeddings/fastembed.md" },
+            { "ollama" = "api/embeddings/ollama.md" },
+            { "training" = [
+                { "Overview" = "api/embeddings/training/index.md" },
+                { "base" = "api/embeddings/training/base.md" },
+                { "evaluation" = "api/embeddings/training/evaluation.md" },
+                { "transformers" = "api/embeddings/training/transformers.md" },
+                { "sentence_transformers" = "api/embeddings/training/sentence_transformers.md" }
+            ]}
         ]},
         { "exceptions" = "api/exceptions.md" },
         { "filter" = [
