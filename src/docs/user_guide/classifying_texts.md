@@ -2,6 +2,9 @@
 
 The Lexos `classification` module provides a public `Classifier` API for accessing more complex backend logic. The `Classifier` takes input data, labels, and a classification pipeline. The pipeline implements different classification strategies with settings specific to each backend. Lexos ships with two built-in pipelines: `SpaCyTextCategorizerPipeline` wraps spaCy's text categorizer and `SklearnClassifierPipeline` wraps scikit-learn's classification models.
 
+!!! note
+    A third pipeline `MLPClassifierPipeline` wraps a multi-layer perceptron classifier. It is currently in an experimental phase, but it is available for use.
+
 Typically, you will begin your classification workflow by configuring a pipeline and creating a `Classifier` instance. Here is an example usage:
 
 ```python

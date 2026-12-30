@@ -99,6 +99,7 @@ nav = [
         { "classification" = [
             { "Overview" = "api/classification/index.md" },
             { "classifier" = "api/classification/classifier.md" },
+            { "mlp_pipeline" = "api/classification/mlp_pipeline.md" },
             { "sklearn_pipeline" = "api/classification/sklearn_pipeline.md" },
             { "spacy_pipeline" = "api/classification/spacy_pipeline.md" }
         ]},

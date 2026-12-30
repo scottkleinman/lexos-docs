@@ -9,6 +9,7 @@ Here is a list of the currently available tutorials, organised by module:
 ## Classification
 
 - Classification: [📓 Notebook](https://github.com/scottkleinman/lexos-docs/blob/main/src/docs/tutorials/classification/tutorial.ipynb){target="_blank"} | [🗄️ Data](https://github.com/scottkleinman/lexos-docs/raw/refs/heads/main/src/docs/tutorials/classification/data.zip){target="_blank"}
+- Using MLP for Classification: [📓 Notebook](https://github.com/scottkleinman/lexos-docs/blob/main/src/docs/tutorials/classification/using_mlp.ipynb){target="_blank"} (requires you to supply your own data)
 
 ## Cluster
 
