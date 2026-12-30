@@ -1,6 +1,6 @@
 # Maintainer Runbook: Versioned Docs Deployment
 
-Lexos documentation is published as a versioned site with `mike` on the `gh-pages` branch of the `lexos` repository.
+Lexos documentation is built with Zensical and published as a versioned site on the `gh-pages` branch of the `lexos` repository.
 
 As part of the split-repo migration, `lexos` dispatches docs publishing events to the `lexos-docs` repository. `lexos-docs` performs docs builds and publishes to the `lexos` `gh-pages` branch.
 
@@ -13,7 +13,7 @@ As part of the split-repo migration, `lexos` dispatches docs publishing events t
 ## Branch Responsibilities
 
 1. `main` stores the documentation source and triggers development docs updates.
-2. `gh-pages` stores only rendered documentation output and mike metadata.
+2. `gh-pages` stores rendered documentation output, `versions.json`, and alias/default redirects.
 3. `docs-v*` tags (for example `docs-v0.1.0-beta.31`) are the canonical historical docs snapshots.
 
 ## Automation Behaviour
@@ -92,7 +92,7 @@ To complete cutover safely, run both validations in this order:
 
 Expected outcome:
 
-1. Dry-run verifies checkout + mkdocstrings path + mike execution without pushing to `gh-pages`.
+1. Dry-run verifies checkout, Zensical and mkdocstrings path resolution, and deployment-script execution without pushing to `gh-pages`.
 2. Real dispatch produces a `dev` publish from `lexos-docs` to `lexos` `gh-pages`.
 
 ## Required Secrets and Variables for Dispatch
@@ -104,7 +104,7 @@ Expected outcome:
 
 `lexos-docs` repository:
 
-1. `LEXOS_PAGES_PAT` secret for pushing mike output to `lexos` `gh-pages` (repository-contents write on `lexos`).
+1. `LEXOS_PAGES_PAT` secret for pushing Zensical output to `lexos` `gh-pages` (repository-contents write on `lexos`).
 2. `.github/workflows/docs-versioned.yml` to handle `repository_dispatch` event type `lexos_docs_publish`.
 
 ## Common Operations
@@ -153,7 +153,7 @@ If the site is not deploying:
 1. Verify Pages is `gh-pages` + `/(root)`.
 2. Confirm `.github/workflows/docs-dispatch.yml` exists on `main`.
 3. Confirm dispatch run succeeded in `lexos` and reached `lexos-docs`.
-4. Check `lexos-docs` workflow logs for checkout, mkdocstrings source path, and `mike deploy` failures.
+4. Check `lexos-docs` workflow logs for checkout, Zensical build, mkdocstrings source path, and deployment-script failures.
 5. Confirm both required tokens are present and not expired.
 6. Confirm matching docs refs exist in `lexos-docs` for release/tag backfills (`docs-<source_ref>` pattern).
 7. If `lexos` fallback workflow ran unexpectedly, check whether `LEXOS_ENABLE_LEGACY_DOCS_DEPLOY` is set to `true`.
@@ -164,32 +164,31 @@ If the site is not deploying:
 Before changing deployment logic, verify docs build locally:
 
 ```bash
-cd lexos
+cd lexos-docs
 uv sync --group docs-ci --no-install-project
-cd src
-uv run mkdocs build
+uv run zensical build --clean
 ```
 
-For API docs resolution during local tests, `mkdocs.yml` now includes default source path fallbacks for both local sibling clones (`../../lexos/src`) and CI checkout layout (`../../source/src`).
+The root `zensical.toml` includes default source path fallbacks for a local sibling checkout (`../lexos/src`) and the CI checkout layout (`../source/src`).
 
 If your local checkout layout is different, override it explicitly:
 
 ```bash
-cd lexos-docs/src
-MKDOCSTRINGS_PYTHON_PATH=/absolute/path/to/lexos/src PYTHONPATH=/absolute/path/to/lexos/src uv run mkdocs serve
+cd lexos-docs
+MKDOCSTRINGS_PYTHON_PATH=/absolute/path/to/lexos/src PYTHONPATH=/absolute/path/to/lexos/src uv run zensical serve
 ```
 
 ## Troubleshooting Local Import Paths
 
-If `mkdocs serve` or `mkdocs build` reports `ImportError` for `lexos.*`, first verify that Python can import `lexos` from your chosen source path:
+If `zensical serve` or `zensical build` reports `ImportError` for `lexos.*`, first verify that Python can import `lexos` from your chosen source path:
 
 ```bash
-cd lexos-docs/src
+cd lexos-docs
 MKDOCSTRINGS_PYTHON_PATH=/absolute/path/to/lexos/src PYTHONPATH=/absolute/path/to/lexos/src uv run python -c "import lexos; print(lexos.__file__)"
 ```
 
 If the command fails, fix the path and try again. If it succeeds, rerun:
 
 ```bash
-uv run mkdocs serve
+uv run zensical serve
 ```
