@@ -245,6 +245,7 @@ nav = [
       { "Documentation" = "development/documentation.md" }
   ]},
   { "Credits" = "credits.md" },
+  { "Changelog" = "changelog.md" }
 ]
 
 # ----------------------------------------------------------------------------
