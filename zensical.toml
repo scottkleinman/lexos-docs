@@ -81,6 +81,7 @@ nav = [
             { "Keywords in Context (KWIC)" = "user_guide/kwic.md" },
             { "Structural Stylometry" = "user_guide/structural_stylometry/index.md" }
         ]},
+        { "Classification" = "user_guide/classifying_texts.md" },
         { "Topic Modelling" = [
             { "Topic Modeling with MALLET" = "user_guide/topic_modeling/mallet.md" },
             { "Exploring MALLET Topic Models with DFR Browser 2" = "user_guide/topic_modeling/dfr_browser2.md" }
