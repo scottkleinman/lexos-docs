@@ -47,7 +47,7 @@ uv add pyrmallet
 
 ---
 
-## Import the `Mallet` class from the `mallet` Module
+## Import `Mallet`
 
 First, import the `Mallet` class and helper functions from the Lexos `mallet` module.
 
@@ -117,8 +117,13 @@ Start by creating a `Mallet` instance:
 
 ```python
 model_dir = "mallet_model"
+
+# If using the Java backend, you need to provide the path to your MALLET binary file.
 path_to_mallet = "/path/to/your/mallet/binary"
 mallet_model = Mallet(model_dir=model_dir, path_to_mallet=path_to_mallet)
+
+# Otherwise, specify `backend="pyrmallet"``
+mallet_model = Mallet(model_dir=model_dir, backend="pyrmallet")
 ```
 
 !!! note
@@ -130,12 +135,14 @@ Now import your training data into the model instance with `import_data`.
 mallet_model.import_data(training_data=training_data)
 ```
 
-You can configure the following parameters:
+You can configure the following basic parameters:
 
 - `keep_sequence`: Keep the token sequence. Default is `True`.
 - `preserve_case`: Preserve case. Default is `True`.
 - `remove_stopwords`: Remove stopwords. Default is `True`.
 - `training_ids`: A list of integers indicating the IDs of the documents you want to import. If `None`, all documents in your training data will be imported.
+
+For further customization, see the [Preprocessing](#preprocessing) instructions below.
 
 When you train a model, MALLET creates a "pipe" file that records the sequence of data processing steps (such as tokenization, stopword removal, case normalization, etc.). This file is saved in your model directory with the extension `.mallet`.
 
@@ -181,6 +188,177 @@ The `train()` method takes the following parameters:
 - `optimize_interval`: The interval at which to optimize the model. The default is 10.
 - `verbose`: Whether to print the MALLET output showing the state at different iterations. The default is `True`.
 - `path_to_inferencer`: Optional output filename for saving a trained inferencer object (see below). If not provided, defaults to `model_dir/inferencer.mallet`.
+
+---
+
+## Preprocessing
+
+Before you train your model, it is important to preprocess your documents to ensure that they are in a suitable format for topic modeling. This may include steps such as tokenization, stopword removal, and stemming or lemmatization. One strategy is use Lexos' `scrubber` an `tokenizer` functions to process your texts before into space-separated tokens and save them to files before import. However, `Mallet` class provides its own preprocessing functions if you need them.
+
+### Stopword Modes
+
+```python
+# 1. Keep MALLET's internal stopwords
+model.import_data(texts, remove_stopwords=False)
+
+# 2. Keep internal stopwords, but remove words from a custom list
+model.import_data(
+    texts,
+    remove_stopwords=False,
+    stoplist=["said", "however", "chapter"],
+)
+
+# 3. Remove MALLET internal stopwords AND words from a custom list
+model.import_data(
+    texts,
+    remove_stopwords=True,
+    stoplist=["said", "however", "chapter"],
+)
+```
+
+`stoplist` may be a file path, an installed spaCy model name, an iterable of words, a spaCy `Language`, or a spaCy `Doc`. If a string names an existing file, Lexos reads it as a stoplist file; otherwise Lexos loads it as a spaCy model. For instance, the following will load the stoplist from the file `stoplist.txt`:
+
+```python
+model.import_data(
+    texts,
+    stoplist="stoplist.txt",
+)
+```
+
+The file should have one stopword per line.
+
+The following example shows how to load a spaCy model's stopwords as a stoplist:
+
+```python
+model.import_data(
+    texts,
+    stoplist="en_core_web_sm",
+)
+```
+
+The model must already be installed, for example with `python -m spacy download en_core_web_sm`. This is not necessary, if your data consists of spaCy `Doc` objects.
+
+!!! note
+    You can also pass a spaCy `Language` object in as the stoplist, if you have it available.
+
+Additional words can be added to any extracted stoplist:
+
+```python
+model.import_data(
+    texts,
+    stoplist="en_core_web_sm",
+    additional_stopwords=["quoth", "chapter"],
+)
+```
+
+### Phrase Deletion
+
+Although you can treat phrases as stop words, they may fall victim to MALLET's tokenization. But you can mark phrases for deletion in preprocessing with the `deletion_phrases` or `deletion_files` arguments.
+
+```python
+model.import_data(
+    texts,
+    deletion_phrases=["United Kingdom", "United States"],
+)
+
+model.import_data(
+    texts,
+    deletion_files=["phrases-literature.txt", "phrases-geography.txt"],
+)
+```
+
+### Phrase Merging and Replacement
+
+You can also merge phrases by replacing them with a single token, ensuring they are treated as a single unit during tokenization.
+
+Pass a mapping of source phrases to replacement text:
+
+```python
+# A list automatically replaces spaces with underscores.
+model.import_data(
+    texts,
+    replacement_phrases=["United Kingdom", "United States"],
+)
+
+model.import_data(
+    texts,
+    replacement_files=["replacements-literature.txt"],
+)
+```
+
+Files should have a single phrase on each line. If a line contains multiple words, the line is automatically joined with underscores:
+
+```text
+United Kingdom
+United States
+```
+
+You can also supply custom replacements by passing a mapping of source phrases to replacement text:
+
+```python
+model.import_data(
+    texts,
+    replacement_phrases={
+        "United Kingdom": "uk",
+        "United States": "usa",
+    },
+)
+```
+
+Replacement files contain one mapping per line, separated by a tab:
+
+```text
+United Kingdom	uk
+United States	usa
+```
+
+!!! note "Stoplist and Phrase-Deletion Persistence"
+
+    Lexos automatically handles stoplist persistence:
+
+    - If you pass Python values such as `stoplist=["the", "and"]`, Lexos writes them to a text file inside `model_dir`, one item per line. The filename is based on the content, so the same input produces the same filename.
+    - `meta.json` records where that file is stored and a hash of its contents, allowing Lexos to verify the exact preprocessing resources used.
+    - If you later call functions like `infer()`, Lexos automatically uses the same stoplist and phrase-deletion settings used during training. You can still override them by passing new preprocessing arguments.
+
+---
+
+## Vocabulary Pruning
+
+Pruning allows you to remove infrequent terms from the model's vocabulary, which can help improve model quality and reduce noise.
+
+You can specify a minimum document frequency or a minimum term frequency to prune terms that appear too rarely.
+
+Call `prune()` after importing and before training:
+
+```python
+model.import_data(texts, remove_stopwords=True)
+model.prune(
+    prune_count=2,
+    prune_document_freq=1,
+    min_idf=0.0,
+    max_idf=5.0,
+)
+model.train(num_topics=20)
+```
+
+Thresholds are strict for counts:
+
+- `prune_count=2` keeps terms occurring in more than 2 tokens total.
+- `prune_document_freq=1` keeps terms occurring in more than 1 document.
+- `min_idf` and `max_idf` remove terms outside the inclusive inverse document frequency (IDF) range.
+
+When several criteria are supplied, a term must satisfy all of them. The original import file is retained and `prune()` writes a distinct pruned file that is used by later training.
+
+!!! note "Technical Note"
+    The two backends reach this result differently:
+
+    - The Java backend uses MALLET's native `prune` command on the serialized instance list. Counts, document frequencies, and IDF are therefore calculated using MALLET's own tokenization and feature representation.
+    - The PyRMallet backend does not expose an equivalent serialized-instance pruning command. Instead, Lexos applies the stored stoplist, replacement, and deletion rules to the raw texts, calculates the same statistics in Python, writes pruned text, and stores the retained vocabulary in `meta.json`. Training and inference are both filtered through that vocabulary.
+
+    The result should be conceptually equivalent, but exact pruned vocabularies can
+    differ if MALLET and PyRMallet tokenize text differently. For strictly comparable
+    Java/PyRMallet experiments, inspect the retained vocabulary and pruning metadata
+    before comparing model outputs.
 
 ---
 
